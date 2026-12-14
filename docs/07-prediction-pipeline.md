@@ -1,7 +1,8 @@
 # 7. The prediction pipeline, as a design
 
-This is a **written design, not an implementation.** No code, no models — you asked for
-understanding first, and the design is the part worth arguing about before anything is built.
+This file is the **design**: the decisions worth arguing about before anything is built.
+The models that implement each decision are in [10-models.md](10-models.md), and the
+code for the parts that need no model weights is in [`scripts/`](../scripts/).
 
 The task: given a kinase and a small molecule, predict whether and how tightly they bind.
 
@@ -18,7 +19,7 @@ more than any of them.
 | **Sequence only** (UniProt) | free | no pocket geometry at all |
 | **Experimental structure** (PDB) | free | not every kinase has one; each is one conformation |
 | **KLIFS aligned pocket** (85 residues) | free | **best default** — comparable across all kinases |
-| **Predicted structure** (AlphaFold) | free | biased toward active conformation |
+| **Predicted structure** (AlphaFold 2) | free | measurably biased toward the active conformation |
 | **Co-folded complex** (Boltz-2) | compute | slow; same conformational bias |
 
 **Default: KLIFS 85-residue pocket.** It solves the problem that makes kinase ML awkward —

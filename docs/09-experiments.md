@@ -20,6 +20,13 @@ Then re-run the best model on scrambled SMILES.
 **Needs.** ChEMBL download, RDKit, scikit-learn. A laptop. A day or two, most of it on the data
 rather than the model.
 
+**Already written.** [`scripts/split_gap_table.py`](../scripts/split_gap_table.py) does all of
+this — five splits, four methods, the scrambled control and the noise-floor check — and
+[`scripts/chembl_fetch.py`](../scripts/chembl_fetch.py) does the filtered download. Run it
+first on the synthetic data from `make_demo_data.py` to see the machinery work
+(`results/demo-split-gap.md` is a committed example, showing ρ 0.763 → 0.174), then point it
+at a real ChEMBL pull. The remaining work is the data curation, which is where it always is.
+
 **Teaches.** Everything in [08-evaluation-and-leakage.md](08-evaluation-and-leakage.md), by
 reproducing it rather than reading it. You should expect to see the gap yourself — roughly
 0.72 → 0.60 → ≤0.5 — and to find at least one baseline that embarrasses the model on at least
@@ -41,6 +48,10 @@ tasks: (a) classify DFG-in vs DFG-out from ligand features only; (b) add the con
 label as a feature to the experiment-1 model and measure the change.
 
 **Needs.** KLIFS API, RDKit, scikit-learn. A couple of days.
+[`scripts/klifs_fetch.py`](../scripts/klifs_fetch.py) already pulls the structures with their
+`DFG` and `aC_helix` labels and prints the conformational breakdown, and
+[`scripts/featurize.py`](../scripts/featurize.py) already encodes the gatekeeper and DFG
+positions explicitly, so (b) is a flag on an existing run.
 
 **Teaches.** Whether the state machine in
 [02-atp-pocket-anatomy.md](02-atp-pocket-anatomy.md) is learnable from chemistry. Type II

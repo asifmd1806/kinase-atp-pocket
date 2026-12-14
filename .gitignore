@@ -1,0 +1,19 @@
+# Fetched and generated data stays out of the repo. Regenerate it with the
+# scripts; nothing here is a source of truth.
+data/*
+results/*
+*.npz
+
+# The synthetic demo dataset and its split-gap tables ARE committed, as worked
+# examples: the generator is seeded, so the committed table is reproducible.
+!data/demo/
+data/demo/*
+!data/demo/activities.csv
+!results/demo-split-gap.md
+!results/demo-split-gap-no-pocket.md
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store

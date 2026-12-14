@@ -1,14 +1,33 @@
 # kinase-atp-pocket
 
-Learning notes on protein kinases, the ATP binding pocket, the inhibitors that compete
-for it, and what a binding-prediction pipeline would actually need.
+Protein kinases, the ATP binding pocket, the inhibitors that compete for it, the models
+people use to predict that binding, and working code to go with all of it.
 
-This repo is **written understanding, not code**. No models, no weights, no pipeline.
-The point is to get the concepts and the data landscape straight first, so that when
-code does get written it is aimed at a well-posed question.
+This repo covers the key items **and** the models **and** the code. The written docs
+explain the biology and the data landscape; [docs/10-models.md](docs/10-models.md)
+covers the models themselves — what each takes, what it returns, its licence and what
+hardware it needs; and [`scripts/`](scripts/) holds code that runs.
 
 Written for a reader with a strong software background and no biology background.
 Where a biological idea has a clean computing analogue, the analogue is given.
+
+## Quick start
+
+```bash
+pip install -r requirements.txt
+
+python scripts/make_demo_data.py                        # synthetic data, no network
+python scripts/featurize.py data/demo/activities.csv    # ECFP4 + 85-residue pocket
+python scripts/split_gap_table.py data/demo/activities.csv --out results/demo-split-gap.md
+```
+
+That last command reproduces the central result of this repo on data you generated
+yourself: the same model and the same data scoring Spearman ρ **0.763** on a random
+split and **0.174** when a whole kinase group is held out.
+
+For real data, [`scripts/README.md`](scripts/README.md) has the KLIFS, ChEMBL and
+UniProt path, and is explicit about which scripts have actually been run and which
+have not.
 
 ## Read in this order
 
@@ -23,7 +42,9 @@ Where a biological idea has a clean computing analogue, the analogue is given.
 | [docs/07-prediction-pipeline.md](docs/07-prediction-pipeline.md) | What a binding prediction pipeline needs end to end, as design decisions |
 | [docs/08-evaluation-and-leakage.md](docs/08-evaluation-and-leakage.md) | Metrics, splits, and the leakage traps that make most published numbers meaningless |
 | [docs/09-experiments.md](docs/09-experiments.md) | Open questions and a ranked list of small experiments to run next |
+| [docs/10-models.md](docs/10-models.md) | **The models.** AlphaFold 3, Boltz-2, Chai-1, OpenFold3, Vina, gnina, DiffDock, PoseBusters, ESM-2 — input, output, licence, weights, hardware |
 | [docs/GLOSSARY.md](docs/GLOSSARY.md) | Every term and abbreviation used here |
+| [scripts/README.md](scripts/README.md) | **The code.** What each script does, what it needs and how to run it |
 
 ## The three things worth knowing before anything else
 

@@ -113,14 +113,22 @@ this project runs PoseBusters, or the numbers mean nothing.
 ## On AlphaFold3 specifically
 
 You mentioned AlphaFold3 for the plant-compound idea in the main channel, so it is worth
-being precise here: **the weights are not open.** They are available by request, for
-non-commercial use, and cannot be redistributed. If you want co-folding you can actually
-build on, **Boltz-2 is MIT-licensed** and is the practical choice.
+being precise here: **its code is Apache 2.0, but the weights are not open.** They are
+request-only, non-commercial, non-redistributable and may not be used to train a similar
+model. If you want co-folding you can actually build on, **Boltz-2 is MIT for both code and
+weights** and also predicts affinity; **OpenFold3/OpenBind-0 is Apache 2.0** if you want
+open weights with no affinity head. Full comparison in [10-models.md](10-models.md).
 
-Also worth knowing before leaning on co-folding for kinases: these models are trained on the
-PDB, the PDB is dominated by *active-conformation* kinase structures, and the models tend to
-reproduce that bias — they will happily predict a DFG-in pocket for a kinase you are trying to
-study in DFG-out. For type II inhibitor work, that is the whole problem.
+One more thing before leaning on co-folding for kinases, stated carefully because the
+popular version of it is stronger than the evidence. For **AlphaFold 2 and ESMFold** the
+active-state bias is measured and large: 2.3% and 0.8% of their predictions are DFG-out
+against 9.7% in the PDB. For **AF3-generation co-folding models the specific claim that
+they cannot produce DFG-out is not established** — the one curated kinase benchmark reports
+~60–68% top-1 conformational accuracy and names **apo drift (>40%)**, not DFG-out, as the
+dominant failure. What the evidence does support is that these models over-stabilise
+whichever state dominated their training data, which for a given kinase may be active or
+inactive. See [10-models.md](10-models.md) for the numbers and the two papers that would
+settle it.
 
 ## Minimum viable starting set
 
