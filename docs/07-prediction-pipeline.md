@@ -2,7 +2,7 @@
 
 This file is the **design**: the decisions worth arguing about before anything is built.
 The models that implement each decision are in [10-models.md](10-models.md), and the
-code for the parts that need no model weights is in [`scripts/`](../scripts/).
+code for the parts that need no model weights is in [`notebooks/`](../notebooks/).
 
 The task: given a kinase and a small molecule, predict whether and how tightly they bind.
 

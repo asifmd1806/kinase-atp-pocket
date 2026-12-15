@@ -1,9 +1,13 @@
-# Everything in scripts/ runs on a laptop, CPU only, with no model weights.
+# Everything in notebooks/ runs on a laptop, CPU only, with no model weights.
 #
 # Tested on Python 3.13.18 with the versions in the comments. The floors are
 # deliberately loose; the comments record what was actually run.
 
-requests>=2.31        # tested 2.34.2  — the fetch scripts
+jupyterlab>=4.0       # tested 4.7.0   — the notebooks
+ipywidgets>=8.1       # tested 8.1.9   — nglview renders through this
+nglview>=3.1          # tested 4.0.1   — structures in the cell, driven from Python
+py3Dmol>=2.0          # tested 3.0.0   — structures as self-contained HTML
+requests>=2.31        # tested 2.34.2  — UniProt, KLIFS, ChEMBL, RCSB
 numpy>=1.26           # tested 2.5.3   — featurisation and metrics
 scikit-learn>=1.4     # tested 1.10.0  — HistGradientBoostingRegressor
 rdkit>=2023.9         # tested 2026.09.3 — SMILES parsing, ECFP, Murcko scaffolds
@@ -11,7 +15,7 @@ rdkit>=2023.9         # tested 2026.09.3 — SMILES parsing, ECFP, Murcko scaffo
 # Deliberately NOT required:
 #   pandas  — csv from the standard library is enough here
 #   scipy   — Spearman is computed by ranking with numpy
-#   torch   — nothing in scripts/ trains a neural network
+#   torch   — nothing here trains a neural network
 #
 # For the model families in docs/10-models.md (Boltz-2, gnina, AutoDock Vina,
 # ESM-2, PoseBusters) see that file. They are not installed by this file: each

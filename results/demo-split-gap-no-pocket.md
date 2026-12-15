@@ -1,6 +1,6 @@
-# Split-gap table
+# Split-gap table, ligand features only
 
-Source: `data/demo/activities.csv` — 1627 rows, 2048 ligand features, 0 pocket features.
+Source: `data/demo/activities.csv` — 1627 rows, 2048 ligand features, no pocket features.
 
 Label sd in this dataset: 1.232 log units. Published experimental noise floor: ~0.68 log units.
 

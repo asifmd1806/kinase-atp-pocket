@@ -44,10 +44,10 @@ Then re-run the best model on scrambled SMILES.
 **Needs.** ChEMBL download, RDKit, scikit-learn. A laptop. A day or two, most of it on the data
 rather than the model.
 
-**Already written.** [`scripts/split_gap_table.py`](../scripts/split_gap_table.py) does all of
-this — five splits, four methods, the scrambled control and the noise-floor check — and
-[`scripts/chembl_fetch.py`](../scripts/chembl_fetch.py) does the filtered download. Run it
-first on the synthetic data from `make_demo_data.py` to see the machinery work
+**Already written.** [notebook 3](../notebooks/03-featurisation-and-evaluation.ipynb) does all of
+this — five splits, five methods, the scrambled control and the noise-floor check — and
+[notebook 2](../notebooks/02-data-and-models.ipynb) does the filtered download. Run it
+first on the synthetic data from that notebook's section 5 to see the machinery work
 (`results/demo-split-gap.md` is a committed example, showing ρ 0.763 → 0.174), then point it
 at a real ChEMBL pull. The remaining work is the data curation, which is where it always is.
 
@@ -72,9 +72,9 @@ tasks: (a) classify DFG-in vs DFG-out from ligand features only; (b) add the con
 label as a feature to the experiment-1 model and measure the change.
 
 **Needs.** KLIFS API, RDKit, scikit-learn. A couple of days.
-[`scripts/klifs_fetch.py`](../scripts/klifs_fetch.py) already pulls the structures with their
+[notebook 1](../notebooks/01-pocket-and-structures.ipynb) already pulls the structures with their
 `DFG` and `aC_helix` labels and prints the conformational breakdown, and
-[`scripts/featurize.py`](../scripts/featurize.py) already encodes the gatekeeper and DFG
+[notebook 3](../notebooks/03-featurisation-and-evaluation.ipynb) already encodes the gatekeeper and DFG
 positions explicitly, so (b) is a flag on an existing run.
 
 **Teaches.** Whether the state machine in

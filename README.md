@@ -6,7 +6,8 @@ people use to predict that binding, and working code to go with all of it.
 This repo covers the key items **and** the models **and** the code. The written docs
 explain the biology and the data landscape; [docs/10-models.md](docs/10-models.md)
 covers the models themselves — what each takes, what it returns, its licence and what
-hardware it needs; and [`scripts/`](scripts/) holds code that runs.
+hardware it needs; and [`notebooks/`](notebooks/) holds code that runs, with the
+structures on screen and turnable.
 
 Written for a reader with a strong software background and no biology background.
 Where a biological idea has a clean computing analogue, the analogue is given.
@@ -15,19 +16,27 @@ Where a biological idea has a clean computing analogue, the analogue is given.
 
 ```bash
 pip install -r requirements.txt
-
-python scripts/make_demo_data.py                        # synthetic data, no network
-python scripts/featurize.py data/demo/activities.csv    # ECFP4 + 85-residue pocket
-python scripts/split_gap_table.py data/demo/activities.csv --out results/demo-split-gap.md
+jupyter lab notebooks/
 ```
 
-That last command reproduces the central result of this repo on data you generated
-yourself: the same model and the same data scoring Spearman ρ **0.763** on a random
-split and **0.174** when a whole kinase group is held out.
+Three notebooks, in order:
 
-For real data, [`scripts/README.md`](scripts/README.md) has the KLIFS, ChEMBL and
-UniProt path, and is explicit about which scripts have actually been run and which
-have not.
+1. **[01-pocket-and-structures.ipynb](notebooks/01-pocket-and-structures.ipynb)** — the
+   kinase domain, every part of the ATP pocket, the inhibitor classes and the ten cancer
+   kinases, with real complexes rendered in the cell and the gatekeeper, the DFG motif and
+   the back pocket picked out.
+2. **[02-data-and-models.ipynb](notebooks/02-data-and-models.ipynb)** — where the
+   measurements come from, how to filter them without lying to yourself, the pipeline as
+   six design decisions, and every model in the field with its licence and hardware.
+3. **[03-featurisation-and-evaluation.ipynb](notebooks/03-featurisation-and-evaluation.ipynb)**
+   — fingerprints and pocket encodings, then five splits and five models with a
+   scrambled-ligand control.
+
+Notebook 2 section 5 and all of notebook 3 need no network, and together they reproduce
+the central result of this repo on data you generated yourself: the same model and the
+same data scoring Spearman ρ **0.763** on a random split and **0.174** when a whole kinase
+group is held out. [`notebooks/README.md`](notebooks/README.md) says what each notebook
+needs and writes, and which of the two 3D viewers your setup will render.
 
 ## Read in this order
 
@@ -44,7 +53,7 @@ have not.
 | [docs/09-experiments.md](docs/09-experiments.md) | Open questions and a ranked list of small experiments to run next |
 | [docs/10-models.md](docs/10-models.md) | **The models.** AlphaFold 3, Boltz-2, Chai-1, OpenFold3, Vina, gnina, DiffDock, PoseBusters, ESM-2 — input, output, licence, weights, hardware |
 | [docs/GLOSSARY.md](docs/GLOSSARY.md) | Every term and abbreviation used here |
-| [scripts/README.md](scripts/README.md) | **The code.** What each script does, what it needs and how to run it |
+| [notebooks/README.md](notebooks/README.md) | **The code.** What each notebook covers, what it needs and what it writes |
 
 Every file from 02 onward opens with an **In plain words** section: what the thing is and
 why it matters, in everyday language, before any of the dense material. Terms are defined

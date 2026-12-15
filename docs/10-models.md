@@ -35,7 +35,7 @@ A **checkpoint** is one saved set of weights.
 The hardware column is the thing to read first if you plan to run anything. "A100/H100
 80 GB" means a data-centre GPU you would rent by the hour. "CPU only" or "CPU fine" means
 your laptop is enough — which is true of all the docking tools and the small ESM-2
-models, and is why [`scripts/`](../scripts/) needs no GPU at all.
+models, and is why the [notebooks](../notebooks/) need no GPU at all.
 
 ---
 
@@ -77,7 +77,7 @@ A few more terms that the sections below assume:
 | **DeepPurpose** | sequence DTA baseline | BSD-3 | pretrained DAVIS/KIBA checkpoints | CPU fine |
 | **KDeep** | 3D-CNN affinity | **closed, hosted** | not distributed | vendor platform |
 
-Everything in [`scripts/`](../scripts/) deliberately uses none of these. The
+The [notebooks](../notebooks/) deliberately use none of these. The
 baselines there — fingerprints and gradient boosting — are what any of these
 models has to beat, and they run on a laptop.
 
@@ -375,7 +375,7 @@ What has changed:
 The field's own conclusion: *"future progress will depend more on better pose
 scoring and selection than on pose generation alone."* Which is why
 [07-prediction-pipeline.md](07-prediction-pipeline.md) puts scoring before pose
-generation, and why `scripts/split_gap_table.py` is about evaluation rather than
+generation, and why [notebook 3](../notebooks/03-featurisation-and-evaluation.ipynb) is about evaluation rather than
 architecture.
 
 ---
@@ -499,7 +499,7 @@ bookkeeping. ⚠️ Licence not stated.
 **kinodata-3D** v2.0.0 (March 2024), **MIT** — the cleanest licence of any
 kinase 3D set. 118,577 deduplicated kinase–ligand pairs, ~80,000 compounds, ~254
 kinase structures, from ChEMBL v31 kinase binding assays, with **KLIFS pocket
-sequences included** so it joins straight onto `scripts/klifs_fetch.py` output.
+sequences included** so it joins straight onto the KLIFS output in [notebook 1](../notebooks/01-pocket-and-structures.ipynb).
 Each docked pose carries a neural-network-predicted RMSD — a built-in pose
 confidence filter; use it. ⚠️ These are *in silico* complexes, not crystals, and
 the poses were generated with commercial OpenEye software, so the data is MIT
@@ -521,7 +521,7 @@ of its 30 targets are kinases was not confirmed.
 
 ## Where to start, given all of this
 
-For a laptop and no weights: the baselines in [`scripts/`](../scripts/), then
+For a laptop and no weights: the baselines in [notebook 3](../notebooks/03-featurisation-and-evaluation.ipynb), then
 DeepPurpose's pretrained DAVIS checkpoints as a real published comparison.
 
 For one GPU and open licences: **Boltz-2** for structure plus affinity triage,
