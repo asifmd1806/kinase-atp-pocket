@@ -3,7 +3,58 @@
 This is the core file. Everything about kinase inhibitors is downstream of the geometry
 described here.
 
-A note on residue numbers before we start: **PKA has two numbering conventions offset by
+## In plain words
+
+Doc 01 said a kinase is an enzyme that takes a phosphate off ATP and sticks it onto
+another protein. This file is about **the hole in the kinase that the ATP sits in**,
+because almost every kinase drug works by sitting in that hole instead of the ATP.
+
+Five words that appear throughout:
+
+- **Residue** — one amino acid in the protein chain. `K72` means "residue number 72,
+  which is a lysine". The letters are the standard one-letter amino-acid codes: M is
+  methionine, T threonine, F phenylalanine, D aspartate, E glutamate, G glycine.
+- **Motif** — a short run of residues that is the same in most kinases, named after
+  those letters. `DFG` is an aspartate, a phenylalanine and a glycine, side by side.
+- **Loop, helix, strand** — the three shapes a stretch of chain can take. A helix is a
+  corkscrew, a strand is flat and lines up beside other strands to make a sheet, a loop
+  is everything else and is usually the flexible part. Greek letters name them: the αC
+  helix is the third helix, β3 is the third strand.
+- **Side chain** — the part of a residue that sticks out and differs between the twenty
+  amino acids. The **backbone** is the repeating part that is identical in every residue
+  of every protein. That distinction decides why kinase drugs are hard to make
+  selective, which is the single most important point in this file.
+- **Å (ångström)** — a tenth of a nanometre. A hydrogen bond is about 3 Å across; this
+  whole pocket is roughly 10 Å wide.
+
+The pocket is a slot between the kinase's two halves, and **two switches sit beside it**.
+Each has two positions, and the position changes the shape of the slot:
+
+- **Switch 1, the αC helix**: `in` or `out`. `in` is the only position in which the
+  kinase can do its job.
+- **Switch 2, the DFG motif**: `in` or `out`. `out` kills the enzyme, and at the same
+  time opens a side cavity that does not exist when the switch is `in`.
+
+A drug shaped for the `out` cavity can only bind a kinase sitting in that position. That
+one sentence is the basis of the whole drug taxonomy in
+[03-inhibitor-classes.md](03-inhibitor-classes.md).
+
+> **Engineering analogue.** The pocket is a socket with two latches next to it. Flipping
+> a latch changes which plugs fit, and one of them exposes a second socket that was not
+> there before.
+
+The rest of this file walks the pocket part by part, roughly in the order ATP meets
+them, then covers why drugging it selectively is so hard, and ends with KLIFS — a scheme
+that gives every kinase's pocket the same 85 numbered positions so they can all go in
+one table.
+
+## A note on residue numbers
+
+Kinases are numbered from the start of their own sequence, so the same structural
+position has a different number in every kinase. That is why the table below lists three
+kinases side by side, and why KLIFS exists at all.
+
+Worse, **PKA has two numbering conventions offset by
 exactly one**, depending on whether the initiator methionine is counted. The classic
 convention (K72, E91, D166, D184, T197) is what the structural-biology literature uses and
 is what this file uses; UniProt and Kincore give K73, E92, D167, D185.
@@ -61,7 +112,9 @@ This pair is the single most important regulatory feature in the kinase domain.
 The β3 lysine (PKA **K72**, EGFR **K745**, ABL1 **K271**) sits in a `VAIK`/`AxK` motif
 and **anchors ATP's α- and β-phosphates**. The αC helix carries a conserved glutamate
 (PKA **E91**, EGFR **E762**, ABL1 **E286**) that **positions that lysine correctly** by
-forming a salt bridge with it.
+forming a salt bridge with it. A *salt bridge* is just two oppositely charged side
+chains holding onto each other — lysine is positive, glutamate is negative — and it acts
+here as a clip that only closes when the helix is in the right place.
 
 **The K–E salt bridge is the signature of an active kinase.** It forms in the closed
 state and breaks in the open state
@@ -69,7 +122,9 @@ state and breaks in the open state
 [Taylor 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4577442)).
 
 This gives the **αC-in / αC-out** switch. The operational definition used by Dunbrack's
-group is the Cβ–Cβ distance between the αC glutamate and the β3 lysine:
+group is a single measurement: how far apart the two side chains are, taken at their
+first carbon atom (the Cβ) so that the answer does not depend on how the flexible tips
+happen to be pointing. The αC glutamate to β3 lysine Cβ–Cβ distance:
 **≤ 10 Å is αC-in, > 10 Å is αC-out**; 98% of structures with an intact salt bridge are
 under 10 Å ([Modi & Dunbrack 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6452665)).
 Worked examples from Kincore: PKA 1ATP = 9.16 Å (in), ABL1 1IEP = 8.31 Å (in),
@@ -122,7 +177,21 @@ type-II-bound structures**
 ([Vijayan 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC4326797/)).
 
 **The T790M resistance story is more subtle than "the big residue blocks the drug", and
-it is the best teaching example in the whole field.** Measured values
+it is the best teaching example in the whole field.**
+
+Two measurements in the table below, both of which are *concentrations*, and for both of
+them **smaller means tighter binding**:
+
+- **Km[ATP]** — roughly, how much ATP has to be around before the kinase runs at half
+  speed. A low Km means the kinase grabs ATP easily.
+- **Kd** — how much drug has to be around for half the kinase to have drug stuck to it.
+  A low Kd means the drug grabs the kinase easily. `nM` is a nanomolar, a thousand times
+  smaller than a micromolar (`µM`), which is a thousand times smaller than a millimolar
+  (`mM`).
+- **kcat** — how many phosphates one kinase molecule transfers per second. Higher is a
+  faster enzyme.
+
+Measured values
 ([Yun 2008](https://pmc.ncbi.nlm.nih.gov/articles/PMC2538882)):
 
 | EGFR variant | Km[ATP] | Gefitinib Kd | kcat |
@@ -178,7 +247,9 @@ Two consequences:
 1. **DFG-out is catalytically dead**, because the magnesium-coordinating aspartate has
    left its position.
 2. The volume the phenylalanine vacated becomes an **allosteric back pocket that simply
-   does not exist in the active state**. That pocket is what type II inhibitors
+   does not exist in the active state**. *Allosteric* means "somewhere other than the
+   working site" — a drug binding here is not competing with ATP for the same space, it
+   is holding the switch down. That pocket is what type II inhibitors
    (imatinib) occupy.
 
 > **Engineering analogue.** It is a latch, not a dial. Flipping it both disables the
@@ -196,7 +267,10 @@ structures ([PNAS 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6452665)):
 | **DFGout** | in the ATP pocket | **8.0%** | 60 |
 
 A second level of classification uses backbone dihedrals plus the Phe rotamer, giving
-named states. The ones worth knowing:
+named states. A *dihedral* is a rotation angle at one joint of the backbone, and a
+*rotamer* is which way a side chain is twisted; together they describe the shape far
+more precisely than "in" or "out" can. The names below are codes for combinations of
+those angles, not words with meanings. The ones worth knowing:
 
 - **BLAminus** — 55.6% of structures, and **the active state**. All of the paper's
   "catalytically primed" structures are here.
@@ -311,8 +385,12 @@ several putative crizotinib targets are "unexpectedly disengaged in live cells",
 depleting ATP increases crizotinib engagement for LCK and EPHB6.
 
 **(c) What that implies for the affinity you need** *(this calculation is inference, not
-a cited result — the inputs are sourced, the arithmetic is mine)*. By Cheng–Prusoff for
-competitive inhibition, apparent IC50 = Ki × (1 + [ATP]/Km). At 1–10 mM ATP:
+a cited result — the inputs are sourced, the arithmetic is mine)*.
+
+The Cheng–Prusoff equation is the standard way to convert a drug's intrinsic strength into the potency you actually measure when
+something else is competing for the same site. For competitive inhibition, apparent
+IC50 = Ki × (1 + [ATP]/Km), where Ki is the intrinsic strength — so the more ATP there
+is relative to the kinase's Km, the weaker the drug looks. At 1–10 mM ATP:
 
 | Kinase Km[ATP] | Affinity shift factor |
 |---|---|
@@ -368,11 +446,17 @@ anchor positions corroborated in [Zhu & Hu 2022](https://www.mdpi.com/1420-3049/
 into a row in one table with a fixed schema. One index means one *structural role*
 regardless of sequence or insert length. KLIFS computes interaction fingerprints over
 these 85 positions × 7 interaction types = a 595-bit fixed-width vector, **zero-filling
-positions with missing coordinates**. For anyone who has built feature pipelines, that is
+positions with missing coordinates**. In other words: for each of the 85 positions it
+records which of 7 kinds of contact the drug makes there (hydrogen bond, hydrophobic
+contact and so on), giving one fixed-length row of 595 ones and zeros per complex,
+whatever kinase it came from. For anyone who has built feature pipelines, that is
 the thing you would have had to invent.
 
-It also makes structures superposable: KLIFS reports RMSD 0.8 ± 0.1 Å over the
-superposing residues and 2.2 ± 0.2 Å over the full 85-residue pocket.
+It also makes structures superposable — you can lay one kinase on top of another and
+have the parts line up. The usual measure of how well they line up is RMSD, the average
+distance between corresponding atoms after the best fit; lower is a better match. KLIFS
+reports RMSD 0.8 ± 0.1 Å over the superposing residues and 2.2 ± 0.2 Å over the full
+85-residue pocket, which is around the width of one atom.
 
 KLIFS subdivides the pocket further into three regions — **front cleft, gate area, back
 cleft** — and twelve sub-pockets, plus 13 conserved water positions.
@@ -389,7 +473,7 @@ pocket definition itself.
 | PDB | What | Why it's useful |
 |---|---|---|
 | [1ATP](https://www.rcsb.org/structure/1ATP) | PKA + Mg₂ATP + PKI peptide | the canonical active complex; source of all PKA numbering |
-| [1J3H](https://www.rcsb.org/structure/1J3H) | PKA apoenzyme, open | pair with 1ATP to see lobe closure and salt-bridge formation |
+| [1J3H](https://www.rcsb.org/structure/1J3H) | PKA apoenzyme (*apo* = nothing bound), open | pair with 1ATP to see lobe closure and salt-bridge formation |
 | [1IEP](https://www.rcsb.org/structure/1IEP) | ABL1 + imatinib | the canonical DFG-out / type II structure |
 | [7JXW](https://www.rcsb.org/structure/7JXW) | EGFR T790M | an αC-out EGFR (K–E distance 13.2 Å) |
 | [3G51](https://www.rcsb.org/structure/3G51) | RSK2 + AMPPNP, 1.8 Å | reference geometry for the adenine–hinge hydrogen bonds |

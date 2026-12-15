@@ -10,6 +10,34 @@ Your original framing was:
 Two parts of that need correcting before they shape the code. Both corrections open up more
 interesting problems than they close.
 
+## In plain words
+
+The short version of this file: the things that plug a kinase's ATP hole are **small
+molecules**, not proteins, because a protein is far too big to reach into it. Proteins can
+switch a kinase off, but they do it by grabbing a different part of the kinase. And
+everything in doc 04 is **treatment**, not detection; detection already exists and is done
+by reading DNA.
+
+Units and words used below:
+
+- **Da (dalton)** — the unit of molecular weight, roughly the weight of one hydrogen atom.
+  A **kDa** is a thousand of them. ATP is 507 Da; a protein is tens of thousands.
+- **Monobody, nanobody, antibody** — engineered or natural proteins that stick to a chosen
+  target. They differ in size and how they are made, and all three are proteins, so all
+  three are far bigger than a drug.
+- **Ectodomain** — the part of a receptor that sticks out of the cell, on the outside. The
+  kinase part of a receptor is on the inside, so a drug reaching one cannot reach the other.
+- **Epitope** — the particular patch on a protein that an antibody grabs.
+- **SH2 domain** — a separate module on the same protein chain as the kinase, which binds
+  phosphorylated tyrosines. ABL1 has one, and it helps hold the kinase in its active shape.
+- **Pseudosubstrate** — a decoy that looks exactly like what the kinase wants to
+  phosphorylate, but with the phosphorylatable residue swapped for one that cannot be
+  phosphorylated. It sits in the slot and nothing happens.
+- **Genotype** — what the DNA says. Distinct from how active the protein actually is, and
+  that gap is the whole of tier 3 below.
+- **IHC (immunohistochemistry)** — staining a slice of tumour with an antibody to see
+  whether a protein is present. A lab technique, not a prediction.
+
 ---
 
 ## Correction 1: the things that block the ATP pocket are small molecules, not proteins
@@ -49,7 +77,7 @@ else is real, published and in the PDB:
 |---|---|---|---|
 | **Monobody AS25 / AS27** | ABL1 SH2 domain | SH2–kinase interface | disrupts the activating SH2–N-lobe interaction |
 | **Monobody 7c12 / HA4** | ABL1 SH2 | SH2 phosphotyrosine surface | blocks SH2 engagement |
-| **Mirror-image monobodies DAM21 / DAM27** | — | — | D-protein binders, protease-resistant by construction |
+| **Mirror-image monobodies DAM21 / DAM27** | — | — | built from mirror-image (D-) amino acids, so the body's protein-chewing enzymes do not recognise them and they survive longer |
 | **PKI / IP20 pseudosubstrate** | PKA substrate groove | the **substrate** groove, not the ATP site | occupies where the peptide would sit, with **Ala replacing the phosphorylatable residue** |
 
 Two things are worth taking from that table.
@@ -62,7 +90,8 @@ inhibitor by *mimicry*. It blocks the peptide site, not the nucleotide site. If 
 
 **Second, monobodies work on regulatory interfaces, not the catalytic cleft.** Blocking the
 ABL1 SH2–kinase interface removes an activating interaction. The kinase still binds ATP; it
-is just no longer held in the active arrangement. Allostery, not occlusion.
+is just no longer held in the active arrangement. Allostery, not occlusion — it is holding
+a switch rather than plugging a hole.
 
 ⚠️ A nanobody called **"NbL"** is sometimes cited in this context. It could not be verified
 and appears not to exist. Do not repeat it.
@@ -117,8 +146,11 @@ model contributes nothing to them. The detection already works, and it works by 
 ### Tier 3 — kinase activity profiling, which is research-grade only
 
 There is a real research literature on measuring **kinase activity** (rather than genotype) as
-a biomarker: peptide-array kinome profiling, phosphoproteomics, kinase activity signatures
-inferred from phosphosite data. The idea is that two tumours with the same mutation can have
+a biomarker — a *biomarker* being anything measurable in a patient that tells you what to do.
+The techniques: peptide-array kinome profiling (give a tumour extract a chip covered in
+candidate substrate peptides and see which get phosphorylated), phosphoproteomics (use mass
+spectrometry to find which proteins in the sample carry phosphates), and kinase activity
+signatures inferred from that phosphosite data. The idea is that two tumours with the same mutation can have
 different pathway activity, and activity predicts response better than genotype.
 
 **This is where your framing could be made real** — but it is early, it is not clinically

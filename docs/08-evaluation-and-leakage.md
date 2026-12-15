@@ -8,6 +8,29 @@ work from someone who has read about it.
 The claim of this file: **most published performance numbers in binding prediction measure the
 split, not the model.**
 
+## In plain words
+
+A *split* is how you divide your data into the part the model learns from and the part you
+test it on. In most machine-learning work you split at random and nobody argues about it.
+Here, splitting at random gives a number two or three times better than the truth, because
+the same kinase appears on both sides of the split and the model learns the kinase rather
+than the chemistry. *Leakage* is the general name for that: the test set quietly containing
+the answer.
+
+The scores quoted below:
+
+- **Correlation ρ** — how well the predicted ranking matches the measured one, from 0 (no
+  relationship) to 1 (perfect). Also written as Spearman (rank-based) or Pearson (value-based).
+- **Concordance index (CI)** — pick two pairs at random; how often does the model put them in
+  the right order. 0.5 is coin-flipping, 1.0 is perfect.
+- **RMSE** — the typical size of the error, in the same units as the label, so in log units.
+  Lower is better, and unlike the correlations it has a floor set by the experiments
+  themselves, which the "noise floor" section below explains.
+- **Scaffold** (Bemis-Murcko) — a molecule's core skeleton with its decorations stripped off.
+  Splitting by scaffold means the test molecules are structurally unlike the training ones.
+- **Decoy** — a molecule assumed not to bind, used as a negative example because nobody
+  publishes real non-binders.
+
 ---
 
 ## The number that should reset your expectations
@@ -64,7 +87,9 @@ about them.
 
 ### AVE bias
 
-Even a "clean" split can be biased if actives and decoys are differently distributed in
+AVE (asymmetric validation embedding) is a measure of how far apart the training and test
+sets really are in chemical space; a high score means the split only looks hard. Even a
+"clean" split can be biased if actives and decoys are differently distributed in
 chemical space. A model can separate them by exploiting that distributional difference rather
 than by learning binding. The *Asymmetric Validation Embedding* metric quantifies it, and
 large published benchmarks turn out to have substantial AVE bias.
@@ -118,7 +143,11 @@ the same compound–target pair sits on both sides of the line.
 
 ## The noise floor
 
-Experimental affinity data has an estimated standard deviation of **σ ≈ 0.68 log units** across
+Repeat the same measurement in two labs and you get two different answers. The spread of
+those answers is the floor on how accurate any model can be: predict better than the
+experiments agree with each other and you are fitting noise, not chemistry. Experimental
+affinity data has an estimated standard deviation (σ, the usual symbol for spread) of
+**σ ≈ 0.68 log units** across
 heterogeneous sources. That is the ceiling: a model with RMSE near 0.7 log units is as good as
 the data permits, and anything materially below that on a held-out set should be assumed to be
 leakage until proved otherwise.
@@ -152,7 +181,10 @@ field, and it is how the 0.763-vs-0.768 result was found.
 Entirely runnable on a laptop, no GPU:
 
 1. Download ChEMBL kinase bioactivities. Filter to one assay type (Kd, or IC50 with the ATP
-   concentration recorded). Deduplicate by median. Keep censored values, marked.
+   concentration recorded). Deduplicate by median. Keep censored values, marked — a *censored*
+value is one where the experiment only established a bound, like `>10 µM`, meaning the drug
+did not work up to the highest dose tried. Treating that as "the answer is 10" is wrong, and
+throwing it away loses the information that it is weak.
 2. Fetch KLIFS pockets and conformational labels for the kinases involved.
 3. Build three splits of the same data: random, cold-target-by-group, and time.
 4. Train ECFP + gradient boosting. Train the mean-predictor and nearest-neighbour baselines.

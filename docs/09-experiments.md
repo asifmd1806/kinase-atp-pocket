@@ -5,6 +5,30 @@ rest are there so the ladder is visible.
 
 Nothing here needs a GPU until experiment 6.
 
+## In plain words
+
+Each entry below is one question you could answer in a few days, with what to do, what you
+need, and what you would learn. They are in order: the first one teaches the lesson the
+whole repo is about, and each later one assumes you have done the earlier ones.
+
+What the six are asking, in one line each:
+
+1. **Split gap** — how much of this field's reported accuracy is an artefact of how the
+   data was divided. Start here; it needs only a laptop.
+2. **Conformational state** — can you tell which shape a kinase is in from the drug bound
+   to it, which would mean the shape is learnable rather than something you must look up.
+3. **Resistance** — does a model trained on normal kinases predict which mutations break
+   which drugs, or has it only memorised the drugs it was shown.
+4. **Selectivity profiles** — predicting the whole row (one drug against many kinases)
+   instead of one number at a time.
+5. **Docking** — how good the free, physics-based tools are as a baseline, and whether the
+   3D poses they produce are even chemically possible.
+6. **Co-folding** — whether the newest structure-prediction models help, and this is the
+   one that needs a GPU.
+
+A word that recurs: **wild type** means the normal, unmutated version of a protein. It is
+what "the kinase" means unless a mutation is named.
+
 ---
 
 ## 1. The split-gap table *(start here)*

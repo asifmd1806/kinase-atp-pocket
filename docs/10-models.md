@@ -8,7 +8,54 @@ Licence is listed before accuracy on purpose. A model you cannot legally use is
 not a model you can build on, and in this field the code licence and the
 *weights* licence are routinely different.
 
+## In plain words
+
+The models here do four different jobs, and the names give no hint which, so this is the
+map:
+
+- **Folding** — given a protein's sequence of amino acids, predict the 3D shape it folds
+  into. AlphaFold 2 and ColabFold.
+- **Co-folding** — the same, but with a drug molecule included, so you get the protein's
+  shape *and* where the drug sits, predicted together. AlphaFold 3, Boltz-2, Chai-1,
+  OpenFold3, Protenix. This is the newer idea and the active research front.
+- **Docking** — take a 3D protein you already have and search for where a molecule fits
+  in it. Vina, smina, gnina, DiffDock. Older, far cheaper, and physics-based rather than
+  learned, except gnina and DiffDock which mix the two.
+- **Embedding** — turn a protein sequence into a vector you can feed to your own model,
+  without predicting any structure. ESM-2 and ESM-3.
+
+Plus one tool that checks the others: **PoseBusters** looks at a predicted pose and asks
+whether the molecule is even chemically possible, which a surprising number are not.
+
+Two terms in the table: **weights** are the trained numbers that make a model work, as
+opposed to the **code** that runs them. They are licensed separately, and several models
+here have open code and closed weights, which means you can read them and not use them.
+A **checkpoint** is one saved set of weights.
+
+The hardware column is the thing to read first if you plan to run anything. "A100/H100
+80 GB" means a data-centre GPU you would rent by the hour. "CPU only" or "CPU fine" means
+your laptop is enough — which is true of all the docking tools and the small ESM-2
+models, and is why [`scripts/`](../scripts/) needs no GPU at all.
+
 ---
+
+A few more terms that the sections below assume:
+
+- **MSA (multiple sequence alignment)** — the same protein from hundreds of other species,
+  lined up. Which positions never change across species tells a folding model which parts
+  matter, and building it is often the slow part of a prediction.
+- **pLDDT, PAE** — the model's own confidence in what it predicted: pLDDT per residue,
+  PAE for how sure it is about the relative position of two parts. High confidence is not
+  the same as correct, but low confidence is reliably a warning.
+- **kcal/mol** — the energy unit binding strengths are quoted in. More negative is tighter.
+  A factor of ten in concentration is about 1.4 kcal/mol, so an error of 1.5 kcal/mol is
+  roughly a tenfold error in predicted potency.
+- **FEP (free energy perturbation)** — the slow, physics-based gold standard for predicting
+  how much tighter one molecule binds than another. New models are measured against it.
+- **Diffusion model** — the same family of model as image generators, applied to atom
+  coordinates: start from noise and denoise into a structure.
+- **Virtual screening** — scoring a large library of molecules computationally to pick a
+  few worth testing in a lab.
 
 ## Summary
 

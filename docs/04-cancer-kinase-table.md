@@ -2,6 +2,59 @@
 
 Ten kinases, their driver alterations, approved drugs, and what resistance does next.
 
+## In plain words
+
+Some cancers are caused by one kinase being stuck in the on position. Those are the ones
+worth attacking with a kinase drug, because switching that kinase off switches the cancer
+off — for a while. This file is ten such kinases and what happens when the drug stops
+working.
+
+The story is the same shape every time:
+
+1. **A driver alteration** — a change in the DNA that leaves the kinase permanently on.
+   It may be a single letter changed (a *point mutation*, written as `T315I`: residue 315
+   was a threonine, T, and is now an isoleucine, I), or two genes joined into one that was
+   never meant to exist (a *fusion*, written `BCR-ABL1`), or a piece of the gene skipped
+   when it is read, or simply too many copies of a normal gene (*amplification*).
+2. **A drug** that blocks it, and works.
+3. **Resistance** — the tumour changes again, and the drug stops working. Usually within
+   one to three years.
+4. **A next drug**, designed around the specific way the first one failed.
+
+The useful thing for prediction work is step 3, because resistance comes in a handful of
+kinds that you can see in the structure:
+
+- **The gatekeeper mutates.** The residue at the mouth of the back cavity becomes bigger,
+  or changes ATP affinity, and drugs that reached past it stop working. This is the
+  commonest kind, and the same position across different kinases.
+- **The covalent handle disappears.** A drug that welds itself to a cysteine has nothing
+  to weld to once that cysteine is mutated away.
+- **The shape the drug needs stops happening.** A drug that only fits the switched-off
+  shape fails if a mutation stops the kinase adopting it.
+- **The cancer routes around the kinase entirely.** The kinase is still blocked; the
+  signal arrives by another path. Nothing about the pocket can fix this, which is why
+  it matters that you can tell these apart.
+
+The tables below use clinical shorthand. The key:
+
+| Abbreviation | Means |
+|---|---|
+| CML, ALL, AML | chronic myeloid, acute lymphoblastic, acute myeloid leukaemia — blood cancers |
+| NSCLC, lung adeno | non-small-cell lung cancer, and its commonest subtype |
+| CRC | colorectal cancer |
+| GIST | gastrointestinal stromal tumour |
+| MPN, PV, ET, MF | myeloproliferative neoplasms — bone-marrow disorders: polycythaemia vera, essential thrombocythaemia, myelofibrosis |
+| MTC, MEN2 | medullary thyroid carcinoma, and the inherited syndrome it occurs in |
+| HR+/HER2− | a breast-cancer subtype defined by which receptors the tumour carries |
+| **TKI** | tyrosine kinase inhibitor — i.e. the drug |
+| ITD, TKD | internal tandem duplication (a stretch of gene copied twice over), tyrosine kinase domain |
+| Ph+ | carrying the Philadelphia chromosome, the BCR-ABL1 fusion |
+| exon | one of the pieces a gene is made of; "exon 11" names which piece is altered |
+
+Two measurements recur: **IC50** is how much drug it takes to halve the kinase's activity,
+and an **IC50 shift** of 100× means the mutant needs a hundred times more drug than the
+original did — which is the quantitative form of "the drug stopped working".
+
 ## Summary table
 
 | Kinase | Cancer | Driver alteration | Approved inhibitors | Key resistance | What beats it |
@@ -14,7 +67,7 @@ Ten kinases, their driver alterations, approved drugs, and what resistance does 
 | **KIT** | GIST | exon 11 (~60%), exon 9 (9–10%) | imatinib, sunitinib, regorafenib, ripretinib, avapritinib | V654, **T670** (gatekeeper), D816V | varies by exon — see below |
 | **FLT3** | AML | **FLT3-ITD** (~25% of adult AML), TKD (~10%) | midostaurin, gilteritinib, quizartinib | **F691L** (gatekeeper), D835 | **nothing approved for F691L** |
 | **MET** | NSCLC | **METex14 skipping** (3–4% of lung adeno) | capmatinib, tepotinib | D1228, Y1230 (type I); L1195, F1200 (type II) | **switch inhibitor class** |
-| **RET** | thyroid, NSCLC | fusions (PTC, LUAD); point mutations (MTC/MEN2) | selpercatinib, pralsetinib | **G810** (solvent front) | nothing selective yet |
+| **RET** | thyroid, NSCLC | fusions (PTC, LUAD); point mutations (MTC/MEN2) | selpercatinib, pralsetinib | **G810** (*solvent front* — the rim of the pocket facing the water, where the drug pokes out) | nothing selective yet |
 | **JAK2** | MPNs (PV, ET, MF) | **V617F** | ruxolitinib, fedratinib, pacritinib, momelotinib | **non-genetic "persistence"** | type II JAK2 (preclinical only) |
 
 Now the detail, because the interesting part is always *why*.
@@ -78,6 +131,11 @@ after ≥2 TKIs, and a separate full approval for CML-CP **with T315I**
 ([FDA](https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-asciminib-philadelphia-chromosome-positive-chronic-myeloid-leukemia)).
 
 ## EGFR — escalation, and allelic phase
+
+*Allelic phase* means which copy of the gene a mutation sits on. Everyone has two copies
+of each gene. Two mutations on the **same** copy (*cis*) are in the same protein molecule;
+on **opposite** copies (*trans*) they are in different molecules, and the cell makes some
+of each. That distinction decides whether two drugs together can work, as below.
 
 Source for this section unless noted:
 [He 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8562388/).
@@ -185,7 +243,11 @@ Source: [Gomes 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10571967/).
 dysregulation. These are not mutation-matched drugs in the BCR-ABL sense; they exploit a
 **pathway dependency**.
 
-**Biology:** cyclin D + CDK4/6 phosphorylate **Rb** → release **E2F** → G1→S transition.
+**Biology:** CDK4 and CDK6 are the kinases that let a cell start copying its DNA. Paired
+with a partner protein (cyclin D) they phosphorylate a brake protein called Rb; the
+phosphate makes Rb let go of a transcription factor called E2F, and E2F starts the copying.
+In short: cyclin D + CDK4/6 phosphorylate **Rb** → release **E2F** → the cell passes the
+G1→S checkpoint and divides.
 E2F targets include cyclin E1/E2, which activate CDK2, which further phosphorylates Rb.
 That feed-forward loop is exactly why CCNE1 amplification causes resistance.
 
@@ -201,7 +263,9 @@ generally still functional** — the drug acts *through* Rb, so it needs Rb inta
 ⚠️ The paper does not assign a type number; calling them type I is a reasonable inference,
 not a citation.
 
-**Resistance is all bypass:** RB1 loss-of-function (6/127, 4.7% of PALOMA-3 ctDNA),
+**Resistance is all bypass** — nothing happens to the pocket, the cell just stops needing
+the kinase: RB1 loss-of-function — the brake itself is gone, so there is nothing left to
+phosphorylate and nothing a drug could usefully block (6/127, 4.7% of PALOMA-3 ctDNA),
 CCNE1 high expression (associated in NeoPalAna and PALOMA-3 but **not** in PALOMA-2 or
 MONALEESA-2 — inconsistent), CDK6 overexpression driven partly by FAT1 loss, and
 PI3K/AKT/mTOR activation. CCND1 amplification was **not** associated with PFS. Acquired
@@ -348,7 +412,9 @@ mutation.** The mechanism is **"persistence"** — a reversible, non-genetic ada
 - type I inhibitors (ruxolitinib, CYT387, BMS911543, SAR302503) drove MPN cells into a
   persistent state with **5–30× higher IC50**, and cells were **cross-persistent to other
   type I inhibitors**
-- mechanism: **JAK2 heterodimerises with JAK1 or TYK2, is transphosphorylated in trans, and
+- mechanism — and note that nothing here is a mutation, which is why a sequencing test
+  cannot see it coming: **JAK2 pairs up with its relatives JAK1 or TYK2, each partner
+  phosphorylates the other (that is what "in trans" means here), and
   is reactivated.** The pathway routes around the drug without mutating the target
 - **CHZ868**, which binds JAK2 in the inactive conformation (type II), retained potency
   (IC50 5–16× lower than type I in persistent cells), abolished activation-loop

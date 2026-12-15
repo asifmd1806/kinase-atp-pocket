@@ -1,5 +1,38 @@
 # 6. Where the data lives
 
+## In plain words
+
+To train anything you need rows of "this molecule binds this kinase this tightly". Nobody
+has one clean table of that. What exists is a handful of public databases, each with its
+own idea of what it is recording, and the work is knowing which to use and what its
+numbers mean.
+
+The four numbers you will see, all of them concentrations, and for all of them **smaller
+means binds tighter**:
+
+- **IC50** — how much drug halves the kinase's activity in a particular experiment. The
+  catch, which is the subject of half this file, is that the answer depends on how much
+  ATP that experiment used, so two labs measuring the same drug can honestly report
+  different numbers.
+- **Ki** — the drug's intrinsic strength, with the competition mathematically removed. The
+  number you actually want, and rarer.
+- **Kd** — how tightly the two stick together, measured by binding rather than by activity.
+- **EC50** — like IC50 but measured on living cells, so it also depends on whether the drug
+  can get into the cell.
+
+Because these span many orders of magnitude, they are usually stored logged:
+**pChEMBL = −log10(molar concentration)**, so pChEMBL 9 is 1 nM and pChEMBL 6 is 1 µM, and
+**higher pChEMBL means tighter**. That is the label almost every model in this field
+predicts.
+
+Two other terms: **bioactivity** is just "a measured number for a compound against a
+target", and an **assay** is one experiment that produced one such number.
+
+Licences matter here more than in most software work, because a dataset's licence can
+follow your output around. The three to know are in the section below.
+
+---
+
 Everything here is public. The differences that matter are **licence**, **what the numbers
 actually mean**, and **whether the records are comparable to each other**. The licence column
 matters more than it looks: ChEMBL is share-alike, which is viral, and AlphaFold's kinome

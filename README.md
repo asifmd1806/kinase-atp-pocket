@@ -46,6 +46,11 @@ have not.
 | [docs/GLOSSARY.md](docs/GLOSSARY.md) | Every term and abbreviation used here |
 | [scripts/README.md](scripts/README.md) | **The code.** What each script does, what it needs and how to run it |
 
+Every file from 02 onward opens with an **In plain words** section: what the thing is and
+why it matters, in everyday language, before any of the dense material. Terms are defined
+where they first appear, and [docs/GLOSSARY.md](docs/GLOSSARY.md) collects them. Read
+[01-kinase-biology.md](docs/01-kinase-biology.md) first and the rest will follow from it.
+
 ## The three things worth knowing before anything else
 
 **1. The pocket is not a shape, it is a state machine.**

@@ -10,6 +10,32 @@ Six decisions, in order. Each one has a cheap default and an expensive upgrade, 
 answer is that the cheap defaults get you most of the way and the evaluation design matters
 more than any of them.
 
+## In plain words
+
+The problem in machine-learning terms: you have two things to turn into numbers — a protein
+and a molecule — and one number to predict, how tightly they stick. Every decision below is
+about how to do that encoding, and the only surprising thing in the file is that the
+encoding matters much less than how you split the data for testing.
+
+Vocabulary, some of it borrowed from ordinary ML and some of it specific to chemistry:
+
+- **One-hot** — the usual trick for categories: twenty amino acids become twenty columns,
+  nineteen zeros and a one.
+- **Embedding** — a learned vector for each item, instead of one-hot. A protein language
+  model produces these.
+- **Fingerprint** — the same idea for a molecule. **ECFP4 / Morgan** walks out from each
+  atom, writes down what it finds within two bonds, and hashes each of those fragments into
+  one bit of a 2,048-bit vector. Two molecules sharing many fragments share many bits.
+- **SMILES** — a molecule written as a line of text, like `CC(=O)Oc1ccccc1C(=O)O` for
+  aspirin. The usual input format.
+- **Graph neural network (GNN)** — treats the molecule as a graph, atoms as nodes and bonds
+  as edges, and learns its own features instead of using a fingerprint.
+- **Conformer** — one of the three-dimensional shapes a flexible molecule can fold into.
+  A molecule is not one shape, which is why anything 3D is more work than it sounds.
+- **Docking** — searching for where and how a molecule sits in a pocket, and scoring it.
+- **Pose** — one candidate answer from docking: the molecule placed in the pocket at
+  particular coordinates.
+
 ---
 
 ## Decision 1 — Where the protein comes from
@@ -47,7 +73,7 @@ Kincore and KLIFS both supply it, so this is cheap to do and expensive to skip.
 | One-hot / embedded residues at 85 KLIFS positions | identity, aligned |
 | ESM-2 embeddings of the pocket residues | evolutionary context |
 | Residue–residue distance matrix | geometry |
-| Voxel grid or point cloud of pocket atoms | full 3D, expensive |
+| Voxel grid (3D pixels) or point cloud of pocket atoms | full 3D, expensive |
 | **Explicit features: gatekeeper identity, DFG state, αC state** | the things that actually decide class |
 
 **Default: KLIFS positions plus the explicit structural features.** The explicit features are
@@ -63,7 +89,7 @@ thousand training examples.
 | Representation | Cost | Note |
 |---|---|---|
 | **ECFP / Morgan fingerprints** (RDKit) | trivial | the baseline that refuses to die |
-| RDKit descriptors (MW, logP, HBD/HBA, TPSA) | trivial | interpretable, weak alone |
+| RDKit descriptors — molecular weight, logP (greasiness), count of hydrogen-bond donors and acceptors, polar surface area | trivial | interpretable, weak alone |
 | Graph neural network over the molecular graph | moderate | the fashionable choice |
 | 3D conformer features | expensive | conformer generation is its own problem |
 | Pretrained chemical language model | moderate | often no better than ECFP |
