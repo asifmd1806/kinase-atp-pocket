@@ -36,7 +36,7 @@ Notebook 2 section 5 and all of notebook 3 need no network, and together they re
 the central result of this repo on data you generated yourself: the same model and the
 same data scoring Spearman ρ **0.763** on a random split and **0.174** when a whole kinase
 group is held out. [`notebooks/README.md`](notebooks/README.md) says what each notebook
-needs and writes, and which of the two 3D viewers your setup will render.
+writes and how the two 3D viewers differ.
 
 ## Read in this order
 
@@ -53,7 +53,7 @@ needs and writes, and which of the two 3D viewers your setup will render.
 | [docs/09-experiments.md](docs/09-experiments.md) | Open questions and a ranked list of small experiments to run next |
 | [docs/10-models.md](docs/10-models.md) | **The models.** AlphaFold 3, Boltz-2, Chai-1, OpenFold3, Vina, gnina, DiffDock, PoseBusters, ESM-2 — input, output, licence, weights, hardware |
 | [docs/GLOSSARY.md](docs/GLOSSARY.md) | Every term and abbreviation used here |
-| [notebooks/README.md](notebooks/README.md) | **The code.** What each notebook covers, what it needs and what it writes |
+| [notebooks/README.md](notebooks/README.md) | **The code.** What each notebook covers and what it writes |
 
 Every file from 02 onward opens with an **In plain words** section: what the thing is and
 why it matters, in everyday language, before any of the dense material. Terms are defined
